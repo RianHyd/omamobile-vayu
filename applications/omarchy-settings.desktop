@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Comment=Omarchy Settings Menu
+Icon=preferences-system
+Exec=/opt/omamobile/bin/vayu-open-settings
+Terminal=false
+Categories=Settings;System;

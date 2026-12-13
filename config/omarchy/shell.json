@@ -1,0 +1,62 @@
+{
+  "bar": {
+    "clockFormat": "HH:mm",
+    "id": "omamobile.bar",
+    "layout": {
+      "center": [],
+      "centerBegin": [],
+      "centerEnd": [],
+      "left": [],
+      "right": []
+    },
+    "position": "top",
+    "quickSettings": "omamobile.quicksettings",
+    "showBatteryPercent": true,
+    "transparent": false
+  },
+  "dock": {
+    "pinned": [
+      "omarchy-settings"
+    ]
+  },
+  "idle": {
+    "lock": 60,
+    "screensaver": 0
+  },
+  "plugins": [
+    {
+      "id": "omamobile.quicksettings"
+    },
+    {
+      "id": "omamobile.home"
+    },
+    {
+      "id": "omamobile.launcher"
+    },
+    {
+      "id": "omamobile.switcher"
+    },
+    {
+      "id": "omamobile.fingerprint"
+    },
+    {
+      "id": "omamobile.keyboard"
+    },
+    {
+      "id": "omamobile.update"
+    },
+    {
+      "id": "omamobile.access"
+    },
+    {
+      "id": "omamobile.call"
+    },
+    {
+      "id": "omamobile.back"
+    },
+    {
+      "id": "omamobile.mobilenetwork"
+    }
+  ],
+  "version": 1
+}

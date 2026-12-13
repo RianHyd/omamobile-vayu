@@ -1,0 +1,16 @@
+#!/bin/sh
+export XDG_RUNTIME_DIR="/run/user/10000"
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=Hyprland
+export OMARCHY_PATH="/home/rianhyd/.local/share/omarchy"
+export PATH="/opt/omamobile/bin:$OMARCHY_PATH/bin:$PATH"
+export QT_QPA_PLATFORM=wayland
+export QT_QPA_PLATFORMTHEME=qt6ct
+export GDK_BACKEND=wayland
+export MOZ_ENABLE_WAYLAND=1
+if [ -S /run/user/10000/bus ]; then
+    export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/10000/bus"
+    exec start-hyprland -- -c /home/rianhyd/.config/omamobile/hyprland.conf
+else
+    exec dbus-run-session -- start-hyprland -- -c /home/rianhyd/.config/omamobile/hyprland.conf
+fi

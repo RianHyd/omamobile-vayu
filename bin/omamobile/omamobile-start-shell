@@ -1,0 +1,9 @@
+#!/bin/sh
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/10000}"
+export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=/run/user/10000/bus}"
+export OMARCHY_PATH="/home/rianhyd/.local/share/omarchy"
+export PATH="/opt/omamobile/bin:$OMARCHY_PATH/bin:$PATH"
+export QT_QPA_PLATFORM=wayland
+export QT_QPA_PLATFORMTHEME=qt6ct
+export QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+exec quickshell -n -p "$OMARCHY_PATH/shell" > /tmp/omamobile-quickshell.log 2>&1

@@ -1,0 +1,9 @@
+#!/bin/sh
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/10000}"
+if [ -z "$WAYLAND_DISPLAY" ]; then
+  W=$(ls -t "$XDG_RUNTIME_DIR"/wayland-[0-9]* 2>/dev/null | grep -v "\.lock$" | head -n 1)
+  [ -n "$W" ] && export WAYLAND_DISPLAY=$(basename "$W")
+fi
+export OMARCHY_PATH="/home/rianhyd/.local/share/omarchy"
+export PATH="/opt/omamobile/bin:$OMARCHY_PATH/bin:$PATH"
+omarchy-menu summon root > /tmp/vayu-settings.log 2>&1

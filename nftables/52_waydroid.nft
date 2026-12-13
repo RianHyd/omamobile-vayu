@@ -1,0 +1,11 @@
+#!/usr/sbin/nft -f
+table inet filter {
+	chain input {
+		iifname "waydroid0" udp dport { 53, 67 } accept comment "Accept DHCP/DNS on waydroid0"
+		iifname "waydroid0" tcp dport { 53, 67 } accept comment "Accept DHCP/DNS on waydroid0"
+	}
+	chain forward {
+		iifname "waydroid0" accept comment "Accept forwarding from waydroid0"
+		oifname "waydroid0" accept comment "Accept forwarding to waydroid0"
+	}
+}

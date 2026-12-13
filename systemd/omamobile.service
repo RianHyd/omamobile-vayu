@@ -1,0 +1,27 @@
+[Unit]
+Description=Omamobile (Hyprland + Quickshell) Optional Session
+After=systemd-user-sessions.service dbus.service user@10000.service
+Requires=user@10000.service
+Conflicts=greetd.service cheip-shell.service
+
+[Service]
+Type=simple
+User=rianhyd
+Group=rianhyd
+SupplementaryGroups=video render input audio wheel
+PAMName=login
+TTYPath=/dev/tty7
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+TTYReset=yes
+TTYVHangup=yes
+Environment=XDG_SEAT=seat0
+Environment=XDG_VTNR=7
+ExecStartPre=+/bin/sh -c "chvt 7 || true"
+ExecStart=/usr/local/bin/omamobile-session
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical.target
