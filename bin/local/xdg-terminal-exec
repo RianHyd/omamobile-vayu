@@ -1,0 +1,12 @@
+#!/bin/sh
+ARGS=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --dir=*) ARGS="$ARGS -D \"${1#--dir=}\""; shift ;;
+    --app-id=*) ARGS="$ARGS -a \"${1#--app-id=}\""; shift ;;
+    --title=*) ARGS="$ARGS -T \"${1#--title=}\""; shift ;;
+    -e|--) shift; break ;;
+    *) break ;;
+  esac
+done
+eval "exec foot $ARGS \"\$@\""
